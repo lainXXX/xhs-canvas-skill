@@ -1,0 +1,311 @@
+@import "tailwindcss";
+
+@theme {
+  --color-card-bg: #ffffff;
+  --color-card-text: #333333;
+}
+
+/* ============================================
+   Base: markdown-body — content styling
+   ============================================ */
+.markdown-body {
+  font-size: 14px;
+  line-height: 1.7;
+  color: inherit;
+}
+
+/* Spacing is handled via inline margin-top styles (varied by block type pair).
+   Reset all CSS-based sibling spacing to avoid double-spacing. */
+.markdown-body > * {
+  margin-top: 0;
+}
+
+/* H1 is block-split into spans, minimal gap */
+.markdown-body h1 {
+  margin: 0;
+  padding: 0;
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1.35;
+  letter-spacing: 0.05em;
+  word-break: normal;
+  overflow-wrap: break-word;
+}
+.markdown-body h1 .block + .block {
+  margin-top: 2px;
+}
+
+/* H2 */
+.markdown-body h2 {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.45;
+  margin: 0;
+  padding: 0;
+  letter-spacing: 0.02em;
+  word-break: normal;
+  overflow-wrap: break-word;
+}
+/* Scale heading via multiplier */
+.markdown-body h2 {
+  font-size: calc(18px * var(--heading-multiplier, 1.0));
+}
+
+/* H3 */
+.markdown-body h3 {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.5;
+  margin: 0;
+  padding: 0;
+  word-break: normal;
+  overflow-wrap: break-word;
+}
+.markdown-body h3 {
+  font-size: calc(16px * var(--heading-multiplier, 1.0));
+}
+
+/* Paragraph */
+.markdown-body p {
+  margin: 0;
+  padding: 0;
+  line-height: 1.75;
+  overflow-wrap: break-word;
+}
+
+/* Blockquote */
+.markdown-body blockquote {
+  margin: 0;
+  padding: 0.6rem 1rem;
+  border-left: 3px solid currentColor;
+  opacity: 0.8;
+  font-style: italic;
+  background: rgba(128,128,128,0.04);
+  border-radius: 0 4px 4px 0;
+}
+.markdown-body blockquote p {
+  margin: 0;
+}
+
+/* Lists */
+.markdown-body ul, .markdown-body ol {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+.markdown-body li {
+  margin: 0;
+  padding: 0;
+  line-height: 1.7;
+}
+.markdown-body li + li {
+  margin-top: 0.45rem;
+}
+
+/* Code */
+.markdown-body code {
+  font-size: 0.85em;
+  padding: 0.2em 0.4em;
+  border-radius: 3px;
+  background: rgba(128,128,128,0.08);
+  font-family: 'Fira Code', 'Consolas', monospace;
+  white-space: nowrap;
+}
+.markdown-body pre {
+  margin: 0;
+  padding: 0.8rem 1rem;
+  border-radius: 6px;
+  background: #1e1e2e;
+  color: #cdd6f4;
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow-x: hidden;
+}
+.markdown-body pre code {
+  background: none;
+  padding: 0;
+  font-size: 0.85em;
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow-wrap: break-word;
+}
+
+/* Links */
+.markdown-body a {
+  color: #2563eb;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* Highlight / mark */
+.markdown-body mark {
+  background: #fef08a;
+  padding: 0.1em 0.2em;
+  border-radius: 2px;
+}
+
+/* Dividers (horizontal rules) */
+.markdown-body hr {
+  margin: 1.2rem 0;
+  border: 0;
+  height: 1px;
+  background: rgba(128,128,128,0.15);
+}
+
+/* ============================================
+   Theme-specific overrides
+   ============================================ */
+
+/* Academic */
+.theme-academic .markdown-body h2 {
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+.theme-academic .markdown-body blockquote {
+  border-left-color: #b8860b;
+  background: rgba(184,134,11,0.04);
+}
+
+/* Tech */
+.theme-tech .markdown-body {
+  font-size: 13px;
+}
+.theme-tech .markdown-body h2 {
+  color: #67e8f9;
+}
+.theme-tech .markdown-body blockquote {
+  border-left-color: #06b6d4;
+  background: rgba(6,182,212,0.06);
+}
+.theme-tech .markdown-body code {
+  background: rgba(103,232,249,0.1);
+  color: #67e8f9;
+}
+
+/* FC */
+.theme-fc .markdown-body {
+  font-size: 12px;
+}
+.theme-fc .markdown-body h2 {
+  color: #c62828;
+}
+.theme-fc .markdown-body {
+  font-family: 'ZCOOL KuaiLe', 'Noto Sans SC', 'Noto Serif SC', serif;
+}
+.theme-fc .markdown-body pre code {
+  font-family: 'Fira Code', 'Consolas', monospace;
+}
+
+/* Note */
+.theme-note .markdown-body blockquote {
+  border-left-color: #d4a373;
+  background: rgba(212,163,115,0.06);
+}
+
+/* Kindle */
+.theme-kindle .markdown-body {
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+/* Frame */
+.theme-frame .markdown-body {
+  font-size: 13px;
+}
+.theme-frame .markdown-body blockquote {
+  border-left: none;
+  background: transparent;
+  padding: 0.6rem 0;
+  font-style: normal;
+}
+
+/* WeChat */
+.theme-wechat .markdown-body {
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+/* Text */
+.theme-text .markdown-body {
+  font-size: 13px;
+}
+.theme-text .markdown-body blockquote {
+  background: transparent;
+  border-left: 2px solid #bbb;
+}
+
+/* Book */
+.theme-book .markdown-body {
+  line-height: 1.8;
+}
+.theme-book .markdown-body blockquote {
+  border-left-color: #8b7355;
+  background: rgba(139,115,85,0.04);
+}
+
+/* BookMac */
+.theme-bookmac .markdown-body {
+  line-height: 1.8;
+}
+.theme-bookmac .markdown-body blockquote {
+  border-left-color: #8b7355;
+  background: rgba(139,115,85,0.04);
+}
+
+/* CheckList */
+.theme-checklist .markdown-body h2 {
+  color: #f59e0b;
+}
+
+/* Diary */
+.theme-diary .markdown-body blockquote {
+  border-left-color: #a1887f;
+  background: rgba(161,136,127,0.05);
+}
+.theme-diary .markdown-body pre {
+  background: #f5f0eb;
+  color: #5D4037;
+  border: 1px solid #d7ccc8;
+}
+.theme-diary .markdown-body pre code {
+  color: #5D4037;
+}
+
+/* Inline class to keep compound words/names together */
+.keep-group {
+  white-space: nowrap;
+}
+
+/* ============================================
+   Card container helper
+   ============================================ */
+.card-container {
+  position: relative;
+}
+
+/* Footer bar */
+.footer-bar .avatar-circle {
+  letter-spacing: 0;
+}
+
+/* Ensure first-child starts at same visual height regardless of block type.
+   !important overrides the inline margin-top from ast_to_html for
+   zeroing padding; margin-top from inline style still applies. */
+.markdown-body > :first-child {
+  padding-top: 0 !important;
+}
+
+/* Metadata blockquote — first blockquote is author/date, not a citation */
+.markdown-body > blockquote:first-child {
+  border-left: none !important;
+  background: transparent !important;
+  font-style: normal;
+  padding: 0;
+  opacity: 0.65;
+  font-size: 0.85em;
+}
+
+/* Scaling for dense layout */
+.markdown-body {
+  --spacing-multiplier: 1.0;
+  --heading-multiplier: 1.0;
+}
